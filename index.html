@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ← この1行を追加 -->
+  <title>DEEP ESCAPE v2 - 深海潜水艦脱出ゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+      <div id="bubble-container"></div> <!-- ← この1行を追加 -->
+      <div id="fish-container"></div> <!-- ← この1行を追加 -->
+      <!-- 水深0m到達時に出現する陸地と空の景色（←ここを追加） -->
+  <div id="surface-scene" class="hidden">
+    <div class="sun"></div>
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="seagull">🕊️</div>
+    <div class="ocean-wave"></div>
+    <div class="island">
+      <div class="lighthouse">🚨</div>
+      <div class="palm-tree">🌴</div>
+    </div>
+  </div>
+
+<div class="cockpit">
+  <!-- 正解時の「浮き上がれ！」ポップアップアラート（←この1行を追加） -->
+    <div id="rise-alert" class="rise-alert hidden">🚀 浮き上がれ！</div>
+  <!-- ステータスバー -->
+  <div class="header">
+    <div class="status-box" id="depth-box">
+      <div>現在水深</div>
+      <div class="status-value"><span id="depth">3000</span> m</div>
+    </div>
+    <div class="title-area">
+      <div class="sub-title">SUBMARINE ESCAPE SYSTEM v2</div>
+      <div class="main-title">水深 0 mへ浮上せよ！</div>
+    </div>
+    <div class="status-box" id="oxygen-box">
+      <div>酸素残量</div>
+      <div class="status-value"><span id="oxygen">100</span> %</div>
+    </div>
+  </div>
+
+  <!-- スタート画面 -->
+  <div id="start-screen" class="quiz-area center-screen">
+    <h2>⚠️ 緊急事態発生 ⚠️</h2>
+    <p>潜水艦が水深3,000mに着底し、全ハッチがロックされました。<br>艦内の設備を調査し、15のロックを解除して海上へ脱出せよ。</p>
+    <button id="start-btn" class="start-button">🔊 緊急浮上シーケンス開始</button>
+  </div>
+
+  <!-- ゲーム本編画面 -->
+  <div id="game-screen" class="hidden">
+    <div class="sonar-container">
+      <div class="sonar" id="sonar-disc" title="クリックでソナー発信">
+        <div class="blip hidden" id="sonar-blip"></div>
+      </div>
+      <div class="log-window" id="log">
+        <div>&gt; 警告：船体に損傷発生。水深3000mに着底。</div>
+        <div>&gt; 各区画のロックを解除し、緊急浮上を開始せよ。</div>
+      </div>
+    </div>
+
+    <div class="gimmick-bar">
+      <span class="gimmick-label">🔍 艦内調査パネル：</span>
+      <button class="gimmick-btn" id="btn-toolbox">🧰 工具箱を調べる</button>
+      <button class="gimmick-btn" id="btn-sonar">📡 ソナー発信</button>
+      <button class="gimmick-btn" id="btn-manual">📘 緊急マニュアル</button>
+    </div>
+
+    <div class="quiz-area">
+      <div class="system-title" id="system-name"></div>
+      <div class="question-text" id="question"></div>
+      <div id="answer-area"></div>
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result-screen" class="quiz-area center-screen hidden">
+    <h2 id="result-title"></h2>
+    <p id="result-message"></p>
+    <button id="retry-btn">もう一度プレイする</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

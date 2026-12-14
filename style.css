@@ -1,0 +1,508 @@
+body {
+  background-color: #020b14;
+  color: #00ffcc;
+  font-family: 'Courier New', Consolas, monospace;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  transition: background 1.5s ease; /* ← この1行を追加 */
+}
+
+/* 泡（バブル）演出用コンテナ */
+#bubble-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* 泡がボタンクリックの邪魔をしないようにする */
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* 魚（海洋生物）演出用コンテナ */
+#fish-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fish {
+  position: absolute;
+  user-select: none;
+  opacity: 0.45; /* コックピットの文字が読みやすいよう半透明にする */
+  filter: drop-shadow(0 0 8px rgba(0, 255, 204, 0.3));
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* 右から左へ泳ぐアニメーション（絵文字はデフォルトで左向きが多いためそのまま） */
+@keyframes swimLeft {
+  0% {
+    left: 110vw;
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    left: -150px;
+    transform: translateY(0px);
+  }
+}
+
+/* 左から右へ泳ぐアニメーション（scaleX(-1)で向きを反転） */
+@keyframes swimRight {
+  0% {
+    left: -150px;
+    transform: scaleX(-1) translateY(0px);
+  }
+  50% {
+    transform: scaleX(-1) translateY(15px);
+  }
+  100% {
+    left: 110vw;
+    transform: scaleX(-1) translateY(0px);
+  }
+}
+
+
+/* 泡のスタイル */
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(0, 255, 204, 0.2));
+  border: 1px solid rgba(0, 255, 204, 0.4);
+  border-radius: 50%;
+  animation: riseUp linear forwards;
+}
+
+/* 下から上へ昇りながら少し揺れるアニメーション */
+@keyframes riseUp {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(15px);
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-15px);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   水深0m（海上・陸地）脱出シーン演出
+   ========================================== */
+#surface-scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* 輝く太陽 */
+.sun {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #fff7b2 0%, #ffcc00 60%, rgba(255, 204, 0, 0) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 40px #ffdd44;
+  animation: sunRise 1.5s ease-out forwards;
+}
+
+@keyframes sunRise {
+  from { transform: translateY(100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 雲とカモメ */
+.cloud {
+  position: absolute;
+  font-size: 60px;
+  opacity: 0.85;
+  animation: drift 20s linear infinite;
+}
+.cloud-1 { top: 12%; left: 15%; }
+.cloud-2 { top: 20%; left: 45%; font-size: 45px; animation-duration: 28s; }
+
+@keyframes drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(40px); }
+  100% { transform: translateX(0); }
+}
+
+.seagull {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  font-size: 32px;
+  animation: flyBird 6s ease-in-out infinite;
+}
+
+@keyframes flyBird {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(60px, -25px); }
+}
+
+/* 海面（下半分） */
+.ocean-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32vh;
+  background: linear-gradient(to bottom, #0099cc 0%, #004466 100%);
+  border-top: 3px solid rgba(255, 255, 255, 0.6);
+  animation: riseLand 1.2s ease-out forwards;
+}
+
+/* 陸地（緑の島） */
+.island {
+  position: absolute;
+  bottom: 24vh;
+  left: 8%;
+  width: 340px;
+  height: 110px;
+  background: radial-gradient(circle at 50% 100%, #2e8b57 0%, #1e5631 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3);
+  animation: riseLand 1.4s ease-out forwards;
+}
+
+.palm-tree {
+  position: absolute;
+  top: -45px;
+  left: 60px;
+  font-size: 65px;
+}
+
+.lighthouse {
+  position: absolute;
+  top: -35px;
+  right: 75px;
+  font-size: 48px;
+}
+
+@keyframes riseLand {
+  from { transform: translateY(150px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==========================================
+   正解時の「浮き上がれ！」アラート演出
+   ========================================== */
+.rise-alert {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(2, 11, 20, 0.92);
+  color: #00ffcc;
+  border: 3px solid #00ffcc;
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.8), inset 0 0 15px rgba(0, 255, 204, 0.4);
+  padding: 20px 45px;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  border-radius: 10px;
+  z-index: 100;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: risePopup 1.2s ease-out forwards;
+}
+
+@keyframes risePopup {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.95);
+  }
+}
+.cockpit {
+  position: relative;
+  z-index: 2; /* コックピットを泡より手前に表示 */
+  width: 100%;
+  max-width: 750px;
+  border: 2px solid #00ffcc;
+  border-radius: 10px;
+  padding: 20px;
+  background: radial-gradient(circle at center, #061c30 0%, #020b14 100%);
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.25);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #00ffcc;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.title-area {
+  text-align: center;
+}
+
+.sub-title {
+  font-size: 12px;
+}
+
+.main-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.status-box {
+  text-align: center;
+  background: rgba(0, 255, 204, 0.1);
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: 1px solid #00ffcc;
+}
+
+.status-value {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.danger {
+  color: #ff3366;
+  border-color: #ff3366;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.4; }
+}
+
+.sonar-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.sonar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid #00ffcc;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle, rgba(0, 255, 204, 0.2) 0%, transparent 70%);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.sonar::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 2px;
+  background: #00ffcc;
+  transform-origin: 0 0;
+  animation: scan 2.5s linear infinite;
+}
+
+@keyframes scan {
+  100% { transform: rotate(360deg); }
+}
+
+.blip {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ff3366;
+  border-radius: 50%;
+  top: 22%;
+  left: 65%;
+  box-shadow: 0 0 8px #ff3366;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(1.5); }
+}
+
+.log-window {
+  flex-grow: 1;
+  height: 80px;
+  background: #000;
+  border: 1px solid #008866;
+  padding: 8px;
+  font-size: 13px;
+  overflow-y: auto;
+  color: #88ffdd;
+  line-height: 1.4;
+}
+
+.gimmick-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px dashed #008866;
+  border-radius: 6px;
+  align-items: center;
+}
+
+.gimmick-label {
+  font-size: 13px;
+  color: #ffcc00;
+  margin-right: auto;
+}
+
+.gimmick-btn {
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #082b44;
+  border-color: #ffcc00;
+  color: #ffcc00;
+}
+
+.gimmick-btn:hover {
+  background: #ffcc00;
+  color: #020b14;
+}
+
+.quiz-area {
+  background: rgba(0, 20, 40, 0.85);
+  border: 1px solid #00ffcc;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.system-title {
+  color: #ffcc00;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.question-text {
+  font-size: 17px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  background: #042238;
+  color: #00ffcc;
+  border: 1px solid #00ffcc;
+  padding: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #00ffcc;
+  color: #020b14;
+  font-weight: bold;
+}
+
+.start-button {
+  font-size: 18px;
+  padding: 15px 30px;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+input[type="text"] {
+  background: #000;
+  border: 2px solid #00ffcc;
+  color: #00ffcc;
+  font-size: 20px;
+  padding: 10px;
+  width: 180px;
+  text-align: center;
+  font-family: inherit;
+  letter-spacing: 3px;
+}
+
+.hidden {
+  display: none;
+}
+
+.center-screen {
+  text-align: center;
+  padding: 30px 0;
+}
+/* ==========================================
+   絶対に間違えてはいけない問題＆複数選択スタイル
+   ========================================== */
+.fatal-alert {
+  border: 2px solid #ff3366 !important;
+  box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+}
+
+.fatal-badge {
+  background-color: #ff3366;
+  color: #fff;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: inline-block;
+  margin-bottom: 10px;
+  animation: blink 0.8s infinite;
+}
+
+/* 複数選択（2つ選ぶ問題）で選択中のボタン */
+.choice-selected {
+  background-color: #ffcc00 !important;
+  color: #020b14 !important;
+  border-color: #ffcc00 !important;
+  font-weight: bold;
+}
+
+.multi-submit-btn {
+  margin-top: 15px;
+  width: 100%;
+  background-color: #00ffcc;
+  color: #020b14;
+  font-weight: bold;
+}
